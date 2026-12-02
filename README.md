@@ -25,12 +25,7 @@
 
 <img src="./assets/divisor.svg" width="100%">
 
-<h3 align="center"><code>&gt; stats</code></h3>
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=oheduardocomh&show_icons=true&hide_border=true&bg_color=0B0B0B&title_color=E80000&icon_color=E80000&text_color=FFFFFF&locale=pt-br" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=oheduardocomh&layout=compact&hide_border=true&bg_color=0B0B0B&title_color=E80000&text_color=FFFFFF&locale=pt-br" />
-</p>
+<h3 align="center"><code>&gt; git log --graph</code></h3>
 
 <p align="center">
   <picture>

@@ -26,6 +26,20 @@ LINHAS_TERMINAL = [  # (comando, resposta)
     ("cat stack.txt", "JS/Node · Python · .NET · MySQL · Docker"),
     ("echo $STATUS", "sempre construindo algo novo"),
 ]
+AGORA = [  # (ícone, rótulo, texto)
+    ("🔨", "construindo", "projetos pessoais sob a marca Code H>"),
+    ("📚", "estudando", "IA aplicada a produtos e automação"),
+    ("⚡", "curiosidade", "o H> do logo é um H e um prompt de terminal"),
+]
+# Preencha o link para o botão aparecer no README (vazio = botão escondido).
+CONTATOS = {
+    "linkedin": "",
+    "instagram": "",
+    "email": "",      # ex.: "mailto:voce@exemplo.com"
+    "site": "",
+    "whatsapp": "",   # ex.: "https://wa.me/5511999999999"
+    "youtube": "",
+}
 
 
 # ---------------------------------------------------------------- helpers
@@ -278,9 +292,149 @@ def divisor():
     (ASSETS / "divisor.svg").write_text(svg, encoding="utf8")
 
 
+# ---------------------------------------------------------------- agora
+def agora():
+    W, H = 900, 70 + 64 * len(AGORA) + 24
+    linhas = []
+    for i, (ic, rot, txt) in enumerate(AGORA):
+        y = 78 + i * 64
+        barra = ""
+        if i == 0:  # barra de progresso "trabalhando nisso"
+            barra = (f'<rect x="96" y="{y + 40}" width="260" height="3" rx="1.5" fill="#1E1E1E"/>'
+                     f'<g clip-path="url(#trilho)"><rect class="corre" x="96" y="{y + 40}" width="80" height="3" rx="1.5" fill="{VERMELHO}"/></g>'
+                     f'<clipPath id="trilho"><rect x="96" y="{y + 40}" width="260" height="3"/></clipPath>')
+        linhas.append(f'''<g class="entra" style="animation-delay:{0.2 + i * 0.25:.2f}s">
+  <rect x="32" y="{y}" width="48" height="48" rx="12" fill="#1A0505" stroke="{VERMELHO}" stroke-opacity=".5"/>
+  <text x="56" y="{y + 32}" font-size="22" text-anchor="middle">{ic}</text>
+  <text x="96" y="{y + 18}" font-size="12" fill="{VERMELHO}" letter-spacing="1">{esc(rot.upper())}</text>
+  <text x="96" y="{y + 36}" font-size="16" fill="#FFFFFF">{esc(txt)}</text>
+  {barra}
+</g>''')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+<style>
+  text{{font-family:{FONTE}}}
+  .entra{{opacity:0;animation:entra .7s cubic-bezier(.2,1.3,.4,1) forwards}}
+  @keyframes entra{{from{{opacity:0;transform:translateX(-30px)}}to{{opacity:1;transform:none}}}}
+  .corre{{animation:corre 1.8s ease-in-out infinite}}
+  @keyframes corre{{from{{transform:translateX(-90px)}}to{{transform:translateX(270px)}}}}
+  .vivo{{animation:vivo 1.6s ease-in-out infinite}}
+  @keyframes vivo{{0%,100%{{opacity:1}}50%{{opacity:.25}}}}
+  @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.entra{{opacity:1}}}}
+</style>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="#0B0B0B" stroke="#262626" stroke-width="2"/>
+<text x="32" y="44" font-size="18" font-weight="700" fill="#FFFFFF"><tspan fill="{VERMELHO}">&gt;</tspan> agora</text>
+<circle class="vivo" cx="{W - 120}" cy="38" r="5" fill="{VERMELHO}"/>
+<text x="{W - 108}" y="43" font-size="12" fill="#8A8A8A">ao vivo</text>
+{"".join(linhas)}
+</svg>
+'''
+    (ASSETS / "agora.svg").write_text(svg, encoding="utf8")
+
+
+# ---------------------------------------------------------------- contatos
+ICONES = {  # desenhos simples em caixa 24x24, traço branco
+    "linkedin": '<rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 0 1 6 0v4"/>',
+    "instagram": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/>',
+    "email": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/>',
+    "site": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    "whatsapp": '<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>',
+    "youtube": '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',
+}
+NOMES = {"linkedin": "LinkedIn", "instagram": "Instagram", "email": "E-mail",
+         "site": "Site", "whatsapp": "WhatsApp", "youtube": "YouTube"}
+
+
+def contatos():
+    for i, (rede, nome) in enumerate(NOMES.items()):
+        W = 64 + len(nome) * 10 + 28
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="48" viewBox="0 0 {W} 48">
+<style>
+  .brilho{{animation:passa 3.2s ease-in-out {i * 0.35:.2f}s infinite}}
+  @keyframes passa{{0%{{transform:translateX(-80px)}}45%,100%{{transform:translateX({W + 40}px)}}}}
+  .ic{{transform-box:fill-box;transform-origin:center;animation:bate 3.2s ease-in-out {i * 0.35:.2f}s infinite}}
+  @keyframes bate{{0%,30%,100%{{transform:none}}15%{{transform:scale(1.18) rotate(-6deg)}}}}
+  @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+</style>
+<defs>
+  <clipPath id="c"><rect x="1" y="1" width="{W - 2}" height="46" rx="12"/></clipPath>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="{W - 2}" height="46" rx="12" fill="#0B0B0B" stroke="{VERMELHO}" stroke-width="2"/>
+<g clip-path="url(#c)"><rect class="brilho" x="0" y="0" width="60" height="48" fill="url(#g)" transform="skewX(-20)"/></g>
+<g transform="translate(18 12)"><g class="ic" fill="none" stroke="{VERMELHO}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONES[rede]}</g></g>
+<text x="52" y="30" font-family="{FONTE}" font-size="16" font-weight="700" fill="#FFFFFF">{nome}</text>
+</svg>
+'''
+        (ASSETS / f"contato-{rede}.svg").write_text(svg, encoding="utf8")
+
+    # atualiza o bloco de contatos no README
+    ativos = [(r, u) for r, u in CONTATOS.items() if u.strip()]
+    readme = RAIZ / "README.md"
+    txt = readme.read_text(encoding="utf8")
+    ini, fim = "<!-- CONTATOS:INICIO -->", "<!-- CONTATOS:FIM -->"
+    if ini in txt and fim in txt:
+        if ativos:
+            botoes = "\n".join(f'  <a href="{esc(u)}"><img src="./assets/contato-{r}.svg" height="48" alt="{NOMES[r]}"></a>'
+                               for r, u in ativos)
+            bloco = (f'{ini}\n<h3 align="center"><code>&gt; contato</code></h3>\n\n<p align="center">\n{botoes}\n</p>\n\n'
+                     f'<img src="./assets/divisor.svg" width="100%">\n{fim}')
+        else:
+            bloco = f"{ini}\n{fim}"
+        a, b = txt.index(ini), txt.index(fim) + len(fim)
+        readme.write_text(txt[:a] + bloco + txt[b:], encoding="utf8")
+
+
+# ---------------------------------------------------------------- rodapé
+def rodape():
+    ps = paths("logo-dark.svg")
+    icone = "".join(ps[i] for i in range(0, 8))  # H vermelho + seta
+
+    def onda(y, amp):
+        d = f"M0 {y}"
+        for k in range(16):
+            d += f" Q{k * 160 + 80} {y - amp if k % 2 == 0 else y + amp} {(k + 1) * 160} {y}"
+        return d + " L2560 240 L0 240Z"
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240">
+<style>
+  text{{font-family:{FONTE}}}
+  .o1{{animation:anda 9s linear infinite}}
+  .o2{{animation:anda 14s linear infinite reverse}}
+  @keyframes anda{{from{{transform:translateX(0)}}to{{transform:translateX(-1280px)}}}}
+  .pulsa{{transform-box:fill-box;transform-origin:center;animation:pulsa 2.4s ease-in-out infinite}}
+  @keyframes pulsa{{0%,100%{{transform:scale(1)}}50%{{transform:scale(1.08)}}}}
+  .brilho{{animation:brilha 2.4s ease-in-out infinite}}
+  @keyframes brilha{{0%,100%{{opacity:.2}}50%{{opacity:.7}}}}
+  .cursor{{animation:pisca 1s steps(1) infinite}}
+  @keyframes pisca{{50%{{opacity:0}}}}
+  @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+</style>
+<defs>
+  <clipPath id="m"><rect width="1280" height="240" rx="20"/></clipPath>
+  <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<g clip-path="url(#m)">
+  <rect width="1280" height="240" fill="#0B0B0B"/>
+  <path class="o2" d="{onda(196, 14)}" fill="{VERMELHO}" fill-opacity=".25"/>
+  <path class="o1" d="{onda(206, 18)}" fill="{VERMELHO}" fill-opacity=".85"/>
+</g>
+<g transform="translate(640 82) scale(.62) translate(-367 -228)">
+  <g class="brilho" filter="url(#b)">{"".join(ps[i] for i in range(2, 8))}</g>
+  <g class="pulsa">{icone}</g>
+</g>
+<text x="640" y="150" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">obrigado pela visita!<tspan class="cursor" fill="{VERMELHO}">_</tspan></text>
+<text x="640" y="176" text-anchor="middle" font-size="13" fill="#8A8A8A">volte sempre · Code H&gt;</text>
+</svg>
+'''
+    (ASSETS / "rodape.svg").write_text(svg, encoding="utf8")
+
+
 if __name__ == "__main__":
     banner("logo-dark.svg", "#0B0B0B", "#FFFFFF", "#A3A3A3", "#181818", "banner-dark.svg")
     banner("logo-light.svg", "#FFFFFF", "#0B0B0B", "#525252", "#F0F0F0", "banner-light.svg", glow=0.07, brilho=0.3)
     terminal()
     divisor()
+    agora()
+    contatos()
+    rodape()
     print("SVGs gerados em", ASSETS)

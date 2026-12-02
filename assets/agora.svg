@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="286" viewBox="0 0 900 286">
+<style>
+  text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace}
+  .entra{opacity:0;animation:entra .7s cubic-bezier(.2,1.3,.4,1) forwards}
+  @keyframes entra{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+  .corre{animation:corre 1.8s ease-in-out infinite}
+  @keyframes corre{from{transform:translateX(-90px)}to{transform:translateX(270px)}}
+  .vivo{animation:vivo 1.6s ease-in-out infinite}
+  @keyframes vivo{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.entra{opacity:1}}
+</style>
+<rect x="1" y="1" width="898" height="284" rx="14" fill="#0B0B0B" stroke="#262626" stroke-width="2"/>
+<text x="32" y="44" font-size="18" font-weight="700" fill="#FFFFFF"><tspan fill="#E80000">&gt;</tspan> agora</text>
+<circle class="vivo" cx="780" cy="38" r="5" fill="#E80000"/>
+<text x="792" y="43" font-size="12" fill="#8A8A8A">ao vivo</text>
+<g class="entra" style="animation-delay:0.20s">
+  <rect x="32" y="78" width="48" height="48" rx="12" fill="#1A0505" stroke="#E80000" stroke-opacity=".5"/>
+  <text x="56" y="110" font-size="22" text-anchor="middle">🔨</text>
+  <text x="96" y="96" font-size="12" fill="#E80000" letter-spacing="1">CONSTRUINDO</text>
+  <text x="96" y="114" font-size="16" fill="#FFFFFF">projetos pessoais sob a marca Code H&gt;</text>
+  <rect x="96" y="118" width="260" height="3" rx="1.5" fill="#1E1E1E"/><g clip-path="url(#trilho)"><rect class="corre" x="96" y="118" width="80" height="3" rx="1.5" fill="#E80000"/></g><clipPath id="trilho"><rect x="96" y="118" width="260" height="3"/></clipPath>
+</g><g class="entra" style="animation-delay:0.45s">
+  <rect x="32" y="142" width="48" height="48" rx="12" fill="#1A0505" stroke="#E80000" stroke-opacity=".5"/>
+  <text x="56" y="174" font-size="22" text-anchor="middle">📚</text>
+  <text x="96" y="160" font-size="12" fill="#E80000" letter-spacing="1">ESTUDANDO</text>
+  <text x="96" y="178" font-size="16" fill="#FFFFFF">IA aplicada a produtos e automação</text>
+  
+</g><g class="entra" style="animation-delay:0.70s">
+  <rect x="32" y="206" width="48" height="48" rx="12" fill="#1A0505" stroke="#E80000" stroke-opacity=".5"/>
+  <text x="56" y="238" font-size="22" text-anchor="middle">⚡</text>
+  <text x="96" y="224" font-size="12" fill="#E80000" letter-spacing="1">CURIOSIDADE</text>
+  <text x="96" y="242" font-size="16" fill="#FFFFFF">o H&gt; do logo é um H e um prompt de terminal</text>
+  
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="48" viewBox="0 0 162 48">
+<style>
+  .brilho{animation:passa 3.2s ease-in-out 1.75s infinite}
+  @keyframes passa{0%{transform:translateX(-80px)}45%,100%{transform:translateX(202px)}}
+  .ic{transform-box:fill-box;transform-origin:center;animation:bate 3.2s ease-in-out 1.75s infinite}
+  @keyframes bate{0%,30%,100%{transform:none}15%{transform:scale(1.18) rotate(-6deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <clipPath id="c"><rect x="1" y="1" width="160" height="46" rx="12"/></clipPath>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="160" height="46" rx="12" fill="#0B0B0B" stroke="#E80000" stroke-width="2"/>
+<g clip-path="url(#c)"><rect class="brilho" x="0" y="0" width="60" height="48" fill="url(#g)" transform="skewX(-20)"/></g>
+<g transform="translate(18 12)"><g class="ic" fill="none" stroke="#E80000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></g></g>
+<text x="52" y="30" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace" font-size="16" font-weight="700" fill="#FFFFFF">YouTube</text>
+</svg>

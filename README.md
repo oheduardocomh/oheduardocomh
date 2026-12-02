@@ -9,42 +9,40 @@
   <img src="https://komarev.com/ghpvc/?username=oheduardocomh&style=flat-square&color=E80000&label=visitas" />
 </p>
 
-### `> whoami`
+<img src="./assets/divisor.svg" width="100%">
 
-```ts
-const heduardo = {
-  foco:      ["Web", "Mobile (Android & iOS)", "Dados & automação"],
-  agora:     "construindo sistemas de televendas e gestão",
-  marca:     "Code H>",
-};
-```
-
-### `> stack`
-
-<p>
-  <img src="https://img.shields.io/badge/JavaScript-0B0B0B?style=for-the-badge&logo=javascript&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/Node.js-0B0B0B?style=for-the-badge&logo=nodedotjs&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/Python-0B0B0B?style=for-the-badge&logo=python&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/.NET-0B0B0B?style=for-the-badge&logo=dotnet&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/Android-0B0B0B?style=for-the-badge&logo=android&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/iOS-0B0B0B?style=for-the-badge&logo=apple&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/MySQL-0B0B0B?style=for-the-badge&logo=mysql&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/Docker-0B0B0B?style=for-the-badge&logo=docker&logoColor=E80000" />
-  <img src="https://img.shields.io/badge/Git-0B0B0B?style=for-the-badge&logo=git&logoColor=E80000" />
+<p align="center">
+  <img src="./assets/terminal.svg" width="760" alt="terminal: whoami">
 </p>
 
-### `> stats`
+<img src="./assets/divisor.svg" width="100%">
 
-<p>
+<h3 align="center"><code>&gt; stack</code></h3>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=js,ts,nodejs,python,dotnet,androidstudio,swift,mysql,docker,git&theme=dark&perline=10" />
+</p>
+
+<img src="./assets/divisor.svg" width="100%">
+
+<h3 align="center"><code>&gt; stats</code></h3>
+
+<p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=oheduardocomh&show_icons=true&hide_border=true&bg_color=0B0B0B&title_color=E80000&icon_color=E80000&text_color=FFFFFF&locale=pt-br" />
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=oheduardocomh&layout=compact&hide_border=true&bg_color=0B0B0B&title_color=E80000&text_color=FFFFFF&locale=pt-br" />
 </p>
 
-<p>
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=oheduardocomh&bg_color=0B0B0B&color=FFFFFF&line=E80000&point=FFFFFF&area=true&area_color=E80000&hide_border=true" />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oheduardocomh/oheduardocomh/output/cobrinha-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/oheduardocomh/oheduardocomh/output/cobrinha-light.svg">
+    <img alt="cobrinha comendo as contribuições" src="https://raw.githubusercontent.com/oheduardocomh/oheduardocomh/output/cobrinha-dark.svg" width="100%">
+  </picture>
 </p>
 
 <p align="right">
   <img src="./assets/logo-dark.svg#gh-dark-mode-only" height="28" />
   <img src="./assets/logo-light.svg#gh-light-mode-only" height="28" />
 </p>
+
+<!-- Os SVGs animados são gerados por tools/gerar_svgs.py (edite os textos lá e rode de novo). -->

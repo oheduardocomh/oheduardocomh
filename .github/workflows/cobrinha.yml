@@ -1,11 +1,10 @@
 name: Cobrinha e estatísticas
 
 on:
+  # só roda quando você manda (aba Actions → Run workflow); push não dispara nada
+  workflow_dispatch:
   schedule:
     - cron: "0 */12 * * *"
-  workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
